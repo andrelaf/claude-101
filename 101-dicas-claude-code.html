@@ -232,7 +232,7 @@
     </div>
 
     <div class="gauge">
-      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 80</b></div>
+      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 81</b></div>
       <div class="track"><div class="fill" id="gaugeFill"></div></div>
     </div>
 
@@ -243,7 +243,7 @@
     <div class="rail-foot">
       <button class="btn" id="themeBtn" type="button">Alternar tema</button>
       <button class="btn" id="resetBtn" type="button">Zerar progresso</button>
-      <p>Cobertura atual: dicas 1&ndash;80<br>(capítulos 1 a 11)</p>
+      <p>Cobertura atual: dicas 1&ndash;81<br>(capítulos 1 a 12)</p>
     </div>
   </aside>
 
@@ -253,8 +253,8 @@
       <h1>101 Dicas de Claude Code</h1>
       <p>Caderno de prática das dicas do livro. Cada dica traz o essencial, o comando ou arquivo que importa, e a armadilha que ela evita. Marque as que você já exercitou &mdash; o progresso fica salvo neste navegador.</p>
       <div class="meta">
-        <span>Leitura: <b>dica 80 de 101</b></span>
-        <span>Capítulos cobertos: <b>1 a 11</b></span>
+        <span>Leitura: <b>dica 81 de 101</b></span>
+        <span>Capítulos cobertos: <b>1 a 12</b></span>
         <span>Fonte: <b>101 Claude Code Tips</b>, Zenva Pty Ltd, 2026</span>
       </div>
     </header>
@@ -291,7 +291,9 @@ const CHAPTERS = [
   { n: 10, title: "Cuidados com automação de navegador",
     note: "Automação de navegador é uma das coisas mais poderosas que o Claude Code pode conduzir, e uma das que mais falham. Páginas mudam, seletores se desatualizam, interfaces de fornecedor repetem o mesmo id em dois lugares e eventos sintéticos às vezes disparam e às vezes não. A distância entre clicar no botão certo e clicar no errado é pequena, por isso estes padrões tratam qualquer fluxo que clica numa página com consequências para pessoas reais com disciplina redobrada." },
   { n: 11, title: "Qualidade de conteúdo e comportamentos proibidos",
-    note: "Quando o Claude escreve prosa (texto técnico, comentários de código, documentação, texto de marketing, qualquer coisa em que as palavras são a própria entrega), a distância entre a saída padrão e a que vai para o ar é grande. Quase toda essa distância se fecha sendo explícito, até o desconforto, sobre o que se quer e o que não se quer. Este capítulo reúne as convenções que os autores foram criando nos fluxos de conteúdo deles. A maioria vive em skills que produzem rascunhos para revisão humana, nunca a palavra final, mas a disciplina vale para qualquer tarefa em que a qualidade do texto importa." }
+    note: "Quando o Claude escreve prosa (texto técnico, comentários de código, documentação, texto de marketing, qualquer coisa em que as palavras são a própria entrega), a distância entre a saída padrão e a que vai para o ar é grande. Quase toda essa distância se fecha sendo explícito, até o desconforto, sobre o que se quer e o que não se quer. Este capítulo reúne as convenções que os autores foram criando nos fluxos de conteúdo deles. A maioria vive em skills que produzem rascunhos para revisão humana, nunca a palavra final, mas a disciplina vale para qualquer tarefa em que a qualidade do texto importa." },
+  { n: 12, title: "Fonte da verdade e citações",
+    note: "O jeito mais rápido de pôr alucinações num fluxo do Claude Code é deixar o agente \"pesquisar\" sem âncoras. O jeito mais rápido de mantê-las fora é definir o que conta como fonte da verdade, onde ela fica em disco e que tipo de entrada é permitido em cada fase. Este capítulo reúne as regras que os autores usam nos fluxos de conteúdo deles para manter os fatos fiéis. Os padrões nasceram da escrita de material de preparação para certificação, em que o leitor depende do conteúdo para passar numa prova de verdade, mas valem para qualquer projeto em que a precisão importa mais que a fluência." }
 ];
 
 const TIPS = [
@@ -1122,7 +1124,7 @@ const TIPS = [
     code:{lang:"SKILL.md", text:`**Before:**\nClick on the newly created environment resource to expand its\nsettings. Go to the Background section and change the Background Mode\nto Color.\n\n**After:**\nClick on the newly created environment resource to expand its\nsettings. In this case, we want to look for the Background section and\nchange the Background Mode to Color.`},
     note:{lbl:"O que a doc acrescenta", html:`<strong>O guia de prompting da Anthropic põe os exemplos entre as formas mais confiáveis de dirigir o formato, o tom e a estrutura da saída.</strong> É o que ele chama de few-shot ou multishot prompting.<br><strong>O guia dá três critérios que o livro não cita:</strong> os exemplos devem ser relevantes (próximos do caso real), diversos (variados o bastante para o Claude não copiar um padrão que você não quis) e estruturados, dentro de tags <code>&lt;example&gt;</code>, para o Claude não os confundir com instruções. A recomendação é de 3 a 5 exemplos. Um par só de antes e depois funciona para um ajuste pequeno como o do livro, mas fica no limite de baixo do que o guia sugere.`},
     docs:[["Claude: boas práticas de prompting","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]] },
-  { n:80, ch:11, here:true,
+  { n:80, ch:11,
     title:"Para skills que geram variações, dê vários exemplos trabalhados",
     orig:"Use multiple worked examples for skills that produce variants",
     body:`<p>Quando uma skill produz várias peças que não devem sair iguais (uma série de quatro e-mails, um pacote de três thumbnails, dez ideias curtas de roteiro), os autores põem vários exemplos trabalhados no SKILL.md e <strong>exigem que cada saída siga um exemplo diferente</strong>.</p>
@@ -1131,7 +1133,19 @@ const TIPS = [
   <p><strong>O número de exemplos deve passar com folga o número de saídas.</strong> Com oito exemplos e quatro saídas, o Claude tem margem para escolher os quatro que melhor combinam com o tema da campanha. Com quatro exemplos e quatro saídas, a distribuição é forçada e a variedade sofre.</p>`,
     code:{lang:"SKILL.md", text:`Each email in the series must follow a different example. Do not have\ntwo emails resembling the same example.`},
     note:{lbl:"O que a doc acrescenta", html:`<strong>O guia de prompting da Anthropic pede exemplos diversos</strong>, variados o bastante para o Claude não pegar um padrão que você não quis. A regra do livro leva essa ideia um passo adiante: a diversidade não fica só entre os exemplos, ela passa para as saídas, porque cada peça é obrigada a seguir um exemplo diferente.<br><strong>Os oito exemplos não contradizem os 3 a 5 do guia.</strong> O guia fala de exemplos que dirigem uma saída. Aqui os exemplos funcionam como cardápio, e cada saída usa um só. A folga que o livro pede é para essa escolha.<br><strong>O guia sugere um jeito de chegar a oito:</strong> pedir ao Claude que avalie a relevância e a diversidade dos exemplos que você já tem, ou que gere exemplos adicionais a partir deles.`},
-    docs:[["Claude: boas práticas de prompting","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]] }
+    docs:[["Claude: boas práticas de prompting","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]] },
+  { n:81, ch:12, here:true,
+    title:"Defina uma lista de fontes permitidas, por categoria",
+    orig:"Define an allowlist of sources, by category",
+    body:`<p>Nem toda URL da internet vale o mesmo. A documentação do fornecedor é uma coisa, um blog é outra, e uma resposta qualquer no Reddit é uma terceira. Os autores querem as três disponíveis, mas usadas de jeitos diferentes.</p>
+  <p>O padrão que eles usam em todo fluxo de conteúdo com muita pesquisa está no primeiro bloco abaixo.</p>
+  <p><code>facts/</code> é a única pasta de onde o gerador de rascunhos pode tirar afirmações factuais. Ela guarda espelhos locais em Markdown da documentação dos fornecedores. <code>competitor-analysis/</code> é consultada para estrutura e cobertura de temas (o que outros cursos incluem no currículo), mas não para conteúdo. <strong>As duas ficam fisicamente separadas</strong>, para a regra ser difícil de violar sem querer.</p>
+  <p>A skill impõe a regra em prosa, no segundo bloco. É essa disciplina que permite responder "de onde você tirou isso?" com <strong>um caminho de arquivo, sempre</strong>.</p>`,
+    code:[
+      {lang:"layout de pesquisa", text:`research/\n├── facts/                  # Vendor-owned sources only\n│   ├── microsoft/\n│   ├── google/\n│   └── amazon/\n└── competitor-analysis/    # Public TOCs and headings only\n    ├── competitor1/\n    ├── competitor2/\n    └── competitor3/`},
+      {lang:"SKILL.md", text:"Allowed for facts: only files under `facts/`.\nAllowed for structure inspiration: files under `competitor-analysis/`\n(headings only).\nForbidden: any other URL or file as a source of factual claims."}
+    ],
+    note:{lbl:"Par com a dica 75", html:`A <a href="#dica-75">dica 75</a> exige que toda afirmação venha de uma fonte em disco. Esta define <strong>qual</strong> fonte conta: só o que está em <code>facts/</code>. Lá está a regra, aqui está o lugar de onde ela tira os fatos. O material dos concorrentes entra no fluxo, mas só como estrutura, e a dica 82, a seguinte no livro, aperta esse limite.`} }
 ];
 
 /* ---------- render ---------- */
