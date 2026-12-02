@@ -232,7 +232,7 @@
     </div>
 
     <div class="gauge">
-      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 78</b></div>
+      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 79</b></div>
       <div class="track"><div class="fill" id="gaugeFill"></div></div>
     </div>
 
@@ -243,7 +243,7 @@
     <div class="rail-foot">
       <button class="btn" id="themeBtn" type="button">Alternar tema</button>
       <button class="btn" id="resetBtn" type="button">Zerar progresso</button>
-      <p>Cobertura atual: dicas 1&ndash;78<br>(capítulos 1 a 11)</p>
+      <p>Cobertura atual: dicas 1&ndash;79<br>(capítulos 1 a 11)</p>
     </div>
   </aside>
 
@@ -253,7 +253,7 @@
       <h1>101 Dicas de Claude Code</h1>
       <p>Caderno de prática das dicas do livro. Cada dica traz o essencial, o comando ou arquivo que importa, e a armadilha que ela evita. Marque as que você já exercitou &mdash; o progresso fica salvo neste navegador.</p>
       <div class="meta">
-        <span>Leitura: <b>dica 78 de 101</b></span>
+        <span>Leitura: <b>dica 79 de 101</b></span>
         <span>Capítulos cobertos: <b>1 a 11</b></span>
         <span>Fonte: <b>101 Claude Code Tips</b>, Zenva Pty Ltd, 2026</span>
       </div>
@@ -1102,7 +1102,7 @@ const TIPS = [
     code:{lang:"SKILL.md", text:`Aim for ~10% of sentences changed, not 100%. Most prose is fine as-is.\nOnly soften passages that read noticeably robotic when read aloud.`},
     note:{lbl:"O que a doc acrescenta", html:`<strong>O guia de prompting da Anthropic abre com o mesmo princípio: seja claro e direto.</strong> Ser específico sobre a saída que se quer, o formato e as restrições melhora o resultado. A porcentagem do livro é uma dessas restrições, posta num número.<br><strong>O guia dá um teste para saber se a instrução está clara:</strong> mostrar o prompt a um colega com pouco contexto da tarefa e pedir que ele o siga. Se o colega ficaria em dúvida, o Claude também fica. "Dê um polimento" reprova nesse teste, porque ninguém sabe quanto mudar.`},
     docs:[["Claude: boas práticas de prompting","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]] },
-  { n:78, ch:11, here:true,
+  { n:78, ch:11,
     title:"Dê ao Claude uma checklist editorial para rodar antes da saída",
     orig:"Use an explicit editorial checklist Claude must run before output",
     body:`<p>Para conteúdo com exigências de estrutura que se repetem, os autores põem uma <strong>checklist editorial no fim do SKILL.md</strong> e exigem que o Claude confira cada item antes de declarar o trabalho pronto.</p>
@@ -1111,7 +1111,17 @@ const TIPS = [
   <p>Para os autores, esse é um dos padrões que mais pegam problemas por token gasto. A checklist é curta e a verificação é rápida. <strong>Mandar um rascunho com uma frase proibida custa muito mais que a checagem a mais.</strong></p>`,
     code:{lang:"SKILL.md", text:`## Editorial checklist (verify before converting to HTML)\n\n- Subject line is under 50 characters.\n- First sentence is a hook, not a salutation.\n- Body uses second person ("you"), not first-person plural ("we").\n- One CTA only. No competing calls to action.\n- No em dashes. No banned phrases.\n- All product names are correctly capitalized.\n- Final paragraph references the next email's topic.`},
     note:{lbl:"O que a doc acrescenta", html:`<strong>O guia de boas práticas de skills da Anthropic recomenda o mesmo para fluxos complexos.</strong> A skill dá uma checklist que o Claude copia na própria resposta e vai marcando conforme avança. Segundo o guia, passos claros impedem o Claude de pular uma validação crítica, e a checklist ajuda tanto o Claude quanto você a acompanhar o andamento.<br><strong>O guia chama o passo seguinte de ciclo de feedback:</strong> rodar o validador, corrigir, repetir. O validador não precisa ser um script: pode ser um documento de referência, como um guia de estilo, que o Claude lê e compara com o rascunho. A checklist do livro faz esse papel.`},
-    docs:[["Claude: boas práticas de criação de skills","https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"]] }
+    docs:[["Claude: boas práticas de criação de skills","https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"]] },
+  { n:79, ch:11, here:true,
+    title:"Dê exemplos de antes e depois como âncora de estilo",
+    orig:"Provide before/after worked examples as style anchors",
+    body:`<p>Regras de estilo abstratas ("seja coloquial", "tom acolhedor") são <strong>âncoras mais fracas que exemplos concretos</strong>. Os autores põem pares de antes e depois no SKILL.md sempre que querem mostrar a transformação desejada.</p>
+  <p>O bloco abaixo é um trecho de uma passada de polimento para conteúdo em estilo tutorial.</p>
+  <p>O Claude lê as duas versões e deduz o padrão: um "we" leve, um conector "in this case" de vez em quando, e o resto intacto. <strong>Isso dura muito mais que uma frase descrevendo a regra.</strong></p>
+  <p>O mesmo padrão serve para mudança de tom, de tamanho, de voz e de estrutura. Para os autores, um exemplo concreto vence três frases de descrição, sempre.</p>`,
+    code:{lang:"SKILL.md", text:`**Before:**\nClick on the newly created environment resource to expand its\nsettings. Go to the Background section and change the Background Mode\nto Color.\n\n**After:**\nClick on the newly created environment resource to expand its\nsettings. In this case, we want to look for the Background section and\nchange the Background Mode to Color.`},
+    note:{lbl:"O que a doc acrescenta", html:`<strong>O guia de prompting da Anthropic põe os exemplos entre as formas mais confiáveis de dirigir o formato, o tom e a estrutura da saída.</strong> É o que ele chama de few-shot ou multishot prompting.<br><strong>O guia dá três critérios que o livro não cita:</strong> os exemplos devem ser relevantes (próximos do caso real), diversos (variados o bastante para o Claude não copiar um padrão que você não quis) e estruturados, dentro de tags <code>&lt;example&gt;</code>, para o Claude não os confundir com instruções. A recomendação é de 3 a 5 exemplos. Um par só de antes e depois funciona para um ajuste pequeno como o do livro, mas fica no limite de baixo do que o guia sugere.`},
+    docs:[["Claude: boas práticas de prompting","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]] }
 ];
 
 /* ---------- render ---------- */
