@@ -232,7 +232,7 @@
     </div>
 
     <div class="gauge">
-      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 81</b></div>
+      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 82</b></div>
       <div class="track"><div class="fill" id="gaugeFill"></div></div>
     </div>
 
@@ -243,7 +243,7 @@
     <div class="rail-foot">
       <button class="btn" id="themeBtn" type="button">Alternar tema</button>
       <button class="btn" id="resetBtn" type="button">Zerar progresso</button>
-      <p>Cobertura atual: dicas 1&ndash;81<br>(capítulos 1 a 12)</p>
+      <p>Cobertura atual: dicas 1&ndash;82<br>(capítulos 1 a 12)</p>
     </div>
   </aside>
 
@@ -253,7 +253,7 @@
       <h1>101 Dicas de Claude Code</h1>
       <p>Caderno de prática das dicas do livro. Cada dica traz o essencial, o comando ou arquivo que importa, e a armadilha que ela evita. Marque as que você já exercitou &mdash; o progresso fica salvo neste navegador.</p>
       <div class="meta">
-        <span>Leitura: <b>dica 81 de 101</b></span>
+        <span>Leitura: <b>dica 82 de 101</b></span>
         <span>Capítulos cobertos: <b>1 a 12</b></span>
         <span>Fonte: <b>101 Claude Code Tips</b>, Zenva Pty Ltd, 2026</span>
       </div>
@@ -1134,7 +1134,7 @@ const TIPS = [
     code:{lang:"SKILL.md", text:`Each email in the series must follow a different example. Do not have\ntwo emails resembling the same example.`},
     note:{lbl:"O que a doc acrescenta", html:`<strong>O guia de prompting da Anthropic pede exemplos diversos</strong>, variados o bastante para o Claude não pegar um padrão que você não quis. A regra do livro leva essa ideia um passo adiante: a diversidade não fica só entre os exemplos, ela passa para as saídas, porque cada peça é obrigada a seguir um exemplo diferente.<br><strong>Os oito exemplos não contradizem os 3 a 5 do guia.</strong> O guia fala de exemplos que dirigem uma saída. Aqui os exemplos funcionam como cardápio, e cada saída usa um só. A folga que o livro pede é para essa escolha.<br><strong>O guia sugere um jeito de chegar a oito:</strong> pedir ao Claude que avalie a relevância e a diversidade dos exemplos que você já tem, ou que gere exemplos adicionais a partir deles.`},
     docs:[["Claude: boas práticas de prompting","https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"]] },
-  { n:81, ch:12, here:true,
+  { n:81, ch:12,
     title:"Defina uma lista de fontes permitidas, por categoria",
     orig:"Define an allowlist of sources, by category",
     body:`<p>Nem toda URL da internet vale o mesmo. A documentação do fornecedor é uma coisa, um blog é outra, e uma resposta qualquer no Reddit é uma terceira. Os autores querem as três disponíveis, mas usadas de jeitos diferentes.</p>
@@ -1145,7 +1145,15 @@ const TIPS = [
       {lang:"layout de pesquisa", text:`research/\n├── facts/                  # Vendor-owned sources only\n│   ├── microsoft/\n│   ├── google/\n│   └── amazon/\n└── competitor-analysis/    # Public TOCs and headings only\n    ├── competitor1/\n    ├── competitor2/\n    └── competitor3/`},
       {lang:"SKILL.md", text:"Allowed for facts: only files under `facts/`.\nAllowed for structure inspiration: files under `competitor-analysis/`\n(headings only).\nForbidden: any other URL or file as a source of factual claims."}
     ],
-    note:{lbl:"Par com a dica 75", html:`A <a href="#dica-75">dica 75</a> exige que toda afirmação venha de uma fonte em disco. Esta define <strong>qual</strong> fonte conta: só o que está em <code>facts/</code>. Lá está a regra, aqui está o lugar de onde ela tira os fatos. O material dos concorrentes entra no fluxo, mas só como estrutura, e a dica 82, a seguinte no livro, aperta esse limite.`} }
+    note:{lbl:"Par com a dica 75", html:`A <a href="#dica-75">dica 75</a> exige que toda afirmação venha de uma fonte em disco. Esta define <strong>qual</strong> fonte conta: só o que está em <code>facts/</code>. Lá está a regra, aqui está o lugar de onde ela tira os fatos. O material dos concorrentes entra no fluxo, mas só como estrutura, e a dica 82, a seguinte no livro, aperta esse limite.`} },
+  { n:82, ch:12, here:true,
+    title:"Do material dos concorrentes, guarde só os títulos",
+    orig:"Capture only headings from competitor material",
+    body:`<p>Continuação da dica 81: quando os autores olham o material de concorrentes em busca de inspiração para a estrutura, guardam só o sumário, os títulos das aulas e os títulos dos módulos. Não transcrevem o corpo das aulas, roteiros nem exemplos.</p>
+  <p>A linha no SKILL.md está no bloco abaixo.</p>
+  <p>São dois motivos. Primeiro, isso os mantém claramente do lado certo dos direitos autorais e da ética competitiva: <strong>a lista de temas é estrutura; o corpo é o trabalho</strong> de quem o produziu. Segundo, isso impede o Claude de se apoiar nas palavras do concorrente quando gera o material deles. Modelos treinados com texto da internet são muito bons em repetir uma frase que viram há pouco, e restringir o que é capturado aos títulos reduz esse risco.</p>`,
+    code:{lang:"SKILL.md", text:"Capture only headings and lesson/module titles. Do not transcribe\ndescriptions, scripts, or body content. The point is curriculum\ncoverage, not content reuse."},
+    note:{lbl:"Par com a dica 81", html:`A <a href="#dica-81">dica 81</a> separou <code>competitor-analysis/</code> de <code>facts/</code> e disse que a primeira serve só para estrutura. Esta diz o que entra nela: títulos, nunca texto corrido. Com só os títulos em disco, não há frase do concorrente para o Claude copiar.`} }
 ];
 
 /* ---------- render ---------- */
