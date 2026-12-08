@@ -232,7 +232,7 @@
     </div>
 
     <div class="gauge">
-      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 84</b></div>
+      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 85</b></div>
       <div class="track"><div class="fill" id="gaugeFill"></div></div>
     </div>
 
@@ -243,7 +243,7 @@
     <div class="rail-foot">
       <button class="btn" id="themeBtn" type="button">Alternar tema</button>
       <button class="btn" id="resetBtn" type="button">Zerar progresso</button>
-      <p>Cobertura atual: dicas 1&ndash;84<br>(capítulos 1 a 12)</p>
+      <p>Cobertura atual: dicas 1&ndash;85<br>(capítulos 1 a 12)</p>
     </div>
   </aside>
 
@@ -253,7 +253,7 @@
       <h1>101 Dicas de Claude Code</h1>
       <p>Caderno de prática das dicas do livro. Cada dica traz o essencial, o comando ou arquivo que importa, e a armadilha que ela evita. Marque as que você já exercitou &mdash; o progresso fica salvo neste navegador.</p>
       <div class="meta">
-        <span>Leitura: <b>dica 84 de 101</b></span>
+        <span>Leitura: <b>dica 85 de 101</b></span>
         <span>Capítulos cobertos: <b>1 a 12</b></span>
         <span>Fonte: <b>101 Claude Code Tips</b>, Zenva Pty Ltd, 2026</span>
       </div>
@@ -1164,14 +1164,26 @@ const TIPS = [
     code:{lang:"espelho da documentação", text:`docs-mirror/\n├── overview.md\n├── quickstart.md\n├── hooks.md\n├── mcp.md\n├── skills.md\n└── agent-sdk/\n    ├── overview.md\n    └── ...`},
     note:{lbl:"O que a doc acrescenta", html:`A documentação do Claude Code tem o próprio índice em <code>https://code.claude.com/docs/llms.txt</code>, e cada página existe em versão <code>.md</code>: é justamente o ponto de partida que o livro sugere. Sobre o <code>@</code>: ele inclui o arquivo inteiro se couber no limite do Read (25.000 tokens por padrão), e arquivo de texto acima de 256 KB não entra. Também traz os <code>CLAUDE.md</code> da pasta do arquivo e das pastas acima. Um espelho em páginas pequenas, uma por arquivo, cabe bem nesse limite.`},
     docs:[["Claude Code: referenciar arquivos com @","https://code.claude.com/docs/en/common-workflows"]] },
-  { n:84, ch:12, here:true,
+  { n:84, ch:12,
     title:"Leia o histórico de migrações antes de escrever a próxima",
     orig:"Read the migration history before writing the next one",
     body:`<p>Migrações de banco de dados são um dos jeitos mais fáceis de o Claude fazer algo plausível e errado. O esquema atual é o que as migrações produziram juntas, em ordem. O código costuma mostrar retratos: um arquivo de modelo do ORM, um <code>schema.prisma</code>, uma entidade do TypeORM. Esses retratos são o que as migrações deveriam somar, mas não são a mesma coisa que as migrações.</p>
   <p>Quando os autores pedem ao Claude uma migração nova, entregam a pasta de migrações inteira como fonte da verdade, em ordem cronológica. Não o arquivo de modelo. O padrão que usam nos prompts está no bloco abaixo.</p>
   <p>A linha "não olhe o modelo do ORM" é proposital. O arquivo de modelo costuma ser a parte que se desviou, porque alguém o alterou sem criar a migração correspondente. Se o Claude o lê primeiro, herda o desvio. Se reconstrói o esquema a partir das migrações, vê o estado real.</p>
   <p>A mesma ideia vale para tudo em que <strong>o histórico é a fonte da verdade; o snapshot é derivado</strong>: logs de event sourcing, scripts de alteração de DDL, históricos de deploy, tabelas de auditoria só de inserção. <strong>Raciocine a partir do histórico, não do snapshot.</strong></p>`,
-    code:{lang:"prompt", text:"Before writing the new migration:\n\n1. List every file in `migrations/` in chronological order. For each\n   one, summarize what it does to which tables and columns.\n2. Identify the current state of the `users` table after all\n   migrations have been applied. List every column, type, nullability,\n   and index.\n3. Now propose the migration to add the new `last_login_at` column. Be\n   explicit about whether it is nullable, and whether existing rows need\n   a backfill.\n\nDo not look at the ORM model file until step 3."} }
+    code:{lang:"prompt", text:"Before writing the new migration:\n\n1. List every file in `migrations/` in chronological order. For each\n   one, summarize what it does to which tables and columns.\n2. Identify the current state of the `users` table after all\n   migrations have been applied. List every column, type, nullability,\n   and index.\n3. Now propose the migration to add the new `last_login_at` column. Be\n   explicit about whether it is nullable, and whether existing rows need\n   a backfill.\n\nDo not look at the ORM model file until step 3."} },
+  { n:85, ch:12, here:true,
+    title:"Verifique toda URL externa antes de incluí-la",
+    orig:"Verify every external URL before adding it",
+    body:`<p>A regra que os autores aplicam no polimento do conteúdo: antes de acrescentar uma URL, confirmar que ela funciona. O mecanismo depende do conjunto de documentação:</p>
+  <ul>
+    <li><strong>Existe espelho local.</strong> Se a URL corresponde a um arquivo do espelho local da documentação, a URL pública é válida por construção. Não precisa buscar nada.</li>
+    <li><strong>Sem espelho, verificação online.</strong> Buscar a URL com uma requisição HEAD ou GET e confirmar resposta 200 e um corpo com o conteúdo esperado (o título da página, um cabeçalho que se espera ver).</li>
+    <li><strong>O fornecedor bloqueia a busca.</strong> Alguns sites (protegidos por Cloudflare, antirrobô) não deixam verificar direto. Nesses casos a verificação volta para o usuário e fica registrada no front matter: "Estes links externos não puderam ser verificados automaticamente; confira de novo antes de publicar."</li>
+  </ul>
+  <p>A disciplina quase não custa nada durante a execução. Já publicar conteúdo com três links quebrados é o tipo de coisa que o leitor percebe na hora, e que faz perder a confiança.</p>
+  <p>Um exemplo prático: quando a documentação de um fornecedor fica atrás de proteção antirrobô, as skills devolvem a coleta ao usuário com um aviso claro no capítulo: "Este fornecedor bloqueia a busca automática. Cole o material relevante abaixo, ou verifique o link à mão antes de publicar." Quando verificar é impossível, <strong>adapta-se o fluxo em vez de pular a etapa</strong>.</p>`,
+    note:{lbl:"Par com a dica 83", html:`O primeiro caso só existe por causa da <a href="#dica-83">dica 83</a>: com a documentação espelhada em disco, a maioria dos links se confere sem rede nenhuma. A verificação online e a devolução ao usuário ficam para o que não está no espelho.`} }
 ];
 
 /* ---------- render ---------- */
