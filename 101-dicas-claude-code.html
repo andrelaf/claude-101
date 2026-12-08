@@ -232,7 +232,7 @@
     </div>
 
     <div class="gauge">
-      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 83</b></div>
+      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 84</b></div>
       <div class="track"><div class="fill" id="gaugeFill"></div></div>
     </div>
 
@@ -243,7 +243,7 @@
     <div class="rail-foot">
       <button class="btn" id="themeBtn" type="button">Alternar tema</button>
       <button class="btn" id="resetBtn" type="button">Zerar progresso</button>
-      <p>Cobertura atual: dicas 1&ndash;83<br>(capítulos 1 a 12)</p>
+      <p>Cobertura atual: dicas 1&ndash;84<br>(capítulos 1 a 12)</p>
     </div>
   </aside>
 
@@ -253,7 +253,7 @@
       <h1>101 Dicas de Claude Code</h1>
       <p>Caderno de prática das dicas do livro. Cada dica traz o essencial, o comando ou arquivo que importa, e a armadilha que ela evita. Marque as que você já exercitou &mdash; o progresso fica salvo neste navegador.</p>
       <div class="meta">
-        <span>Leitura: <b>dica 83 de 101</b></span>
+        <span>Leitura: <b>dica 84 de 101</b></span>
         <span>Capítulos cobertos: <b>1 a 12</b></span>
         <span>Fonte: <b>101 Claude Code Tips</b>, Zenva Pty Ltd, 2026</span>
       </div>
@@ -1154,7 +1154,7 @@ const TIPS = [
   <p>São dois motivos. Primeiro, isso os mantém claramente do lado certo dos direitos autorais e da ética competitiva: <strong>a lista de temas é estrutura; o corpo é o trabalho</strong> de quem o produziu. Segundo, isso impede o Claude de se apoiar nas palavras do concorrente quando gera o material deles. Modelos treinados com texto da internet são muito bons em repetir uma frase que viram há pouco, e restringir o que é capturado aos títulos reduz esse risco.</p>`,
     code:{lang:"SKILL.md", text:"Capture only headings and lesson/module titles. Do not transcribe\ndescriptions, scripts, or body content. The point is curriculum\ncoverage, not content reuse."},
     note:{lbl:"Par com a dica 81", html:`A <a href="#dica-81">dica 81</a> separou <code>competitor-analysis/</code> de <code>facts/</code> e disse que a primeira serve só para estrutura. Esta diz o que entra nela: títulos, nunca texto corrido. Com só os títulos em disco, não há frase do concorrente para o Claude copiar.`} },
-  { n:83, ch:12, here:true,
+  { n:83, ch:12,
     title:"Espelhe a documentação externa localmente, em Markdown simples",
     orig:"Mirror external docs locally as plain Markdown",
     body:`<p>A documentação online é necessária, mas buscá-la toda vez tem dois problemas: é lento, e fica à mercê da rede e dos limites de requisição durante uma geração de conteúdo longa. A solução é espelhar a documentação que importa como uma árvore local de arquivos Markdown.</p>
@@ -1163,7 +1163,15 @@ const TIPS = [
   <p><strong>Não espelhamos tudo.</strong> Só a documentação citada como autoridade, com uma raiz por fornecedor, para vários projetos usarem o mesmo espelho sem cada um baixar de novo.</p>`,
     code:{lang:"espelho da documentação", text:`docs-mirror/\n├── overview.md\n├── quickstart.md\n├── hooks.md\n├── mcp.md\n├── skills.md\n└── agent-sdk/\n    ├── overview.md\n    └── ...`},
     note:{lbl:"O que a doc acrescenta", html:`A documentação do Claude Code tem o próprio índice em <code>https://code.claude.com/docs/llms.txt</code>, e cada página existe em versão <code>.md</code>: é justamente o ponto de partida que o livro sugere. Sobre o <code>@</code>: ele inclui o arquivo inteiro se couber no limite do Read (25.000 tokens por padrão), e arquivo de texto acima de 256 KB não entra. Também traz os <code>CLAUDE.md</code> da pasta do arquivo e das pastas acima. Um espelho em páginas pequenas, uma por arquivo, cabe bem nesse limite.`},
-    docs:[["Claude Code: referenciar arquivos com @","https://code.claude.com/docs/en/common-workflows"]] }
+    docs:[["Claude Code: referenciar arquivos com @","https://code.claude.com/docs/en/common-workflows"]] },
+  { n:84, ch:12, here:true,
+    title:"Leia o histórico de migrações antes de escrever a próxima",
+    orig:"Read the migration history before writing the next one",
+    body:`<p>Migrações de banco de dados são um dos jeitos mais fáceis de o Claude fazer algo plausível e errado. O esquema atual é o que as migrações produziram juntas, em ordem. O código costuma mostrar retratos: um arquivo de modelo do ORM, um <code>schema.prisma</code>, uma entidade do TypeORM. Esses retratos são o que as migrações deveriam somar, mas não são a mesma coisa que as migrações.</p>
+  <p>Quando os autores pedem ao Claude uma migração nova, entregam a pasta de migrações inteira como fonte da verdade, em ordem cronológica. Não o arquivo de modelo. O padrão que usam nos prompts está no bloco abaixo.</p>
+  <p>A linha "não olhe o modelo do ORM" é proposital. O arquivo de modelo costuma ser a parte que se desviou, porque alguém o alterou sem criar a migração correspondente. Se o Claude o lê primeiro, herda o desvio. Se reconstrói o esquema a partir das migrações, vê o estado real.</p>
+  <p>A mesma ideia vale para tudo em que <strong>o histórico é a fonte da verdade; o snapshot é derivado</strong>: logs de event sourcing, scripts de alteração de DDL, históricos de deploy, tabelas de auditoria só de inserção. <strong>Raciocine a partir do histórico, não do snapshot.</strong></p>`,
+    code:{lang:"prompt", text:"Before writing the new migration:\n\n1. List every file in `migrations/` in chronological order. For each\n   one, summarize what it does to which tables and columns.\n2. Identify the current state of the `users` table after all\n   migrations have been applied. List every column, type, nullability,\n   and index.\n3. Now propose the migration to add the new `last_login_at` column. Be\n   explicit about whether it is nullable, and whether existing rows need\n   a backfill.\n\nDo not look at the ORM model file until step 3."} }
 ];
 
 /* ---------- render ---------- */
