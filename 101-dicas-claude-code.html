@@ -232,7 +232,7 @@
     </div>
 
     <div class="gauge">
-      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 87</b></div>
+      <div class="gauge-top"><span>Dicas praticadas</span><b id="gaugeCount">0 / 88</b></div>
       <div class="track"><div class="fill" id="gaugeFill"></div></div>
     </div>
 
@@ -243,7 +243,7 @@
     <div class="rail-foot">
       <button class="btn" id="themeBtn" type="button">Alternar tema</button>
       <button class="btn" id="resetBtn" type="button">Zerar progresso</button>
-      <p>Cobertura atual: dicas 1&ndash;87<br>(capítulos 1 a 13)</p>
+      <p>Cobertura atual: dicas 1&ndash;88<br>(capítulos 1 a 13)</p>
     </div>
   </aside>
 
@@ -253,7 +253,7 @@
       <h1>101 Dicas de Claude Code</h1>
       <p>Caderno de prática das dicas do livro. Cada dica traz o essencial, o comando ou arquivo que importa, e a armadilha que ela evita. Marque as que você já exercitou &mdash; o progresso fica salvo neste navegador.</p>
       <div class="meta">
-        <span>Leitura: <b>dica 87 de 101</b></span>
+        <span>Leitura: <b>dica 88 de 101</b></span>
         <span>Capítulos cobertos: <b>1 a 13</b></span>
         <span>Fonte: <b>101 Claude Code Tips</b>, Zenva Pty Ltd, 2026</span>
       </div>
@@ -1193,7 +1193,7 @@ const TIPS = [
   <p><strong>A estrutura é o que torna a mensagem útil.</strong> O olho do usuário cai em canal, horário, URL e passos manuais, nessa ordem, e ele acha o que precisa sem garimpar prosa. O mesmo padrão serve para qualquer fluxo de várias etapas: publicação de conteúdo, renderização de vídeo, agendamento, release.</p>`,
     code:{lang:"exemplo do livro", text:`**Report back:**\n\n- Channel: gamedev\n- Scheduled local time: 2026-05-12 14:00 (Brisbane / AEST)\n- Title: "Animated dialog boxes in Godot 4.6"\n- Video URL: https://youtu.be/abc123\n- Trello cards:\n   - Description copy task: https://trello.com/c/...\n   - Comment paste task: https://trello.com/c/...\n\n**Manual follow-ups:**\n\n- Paste the contents of \`comment.md\` as a top-level YouTube comment.\n- Pin the comment.\n- Confirm the thumbnail rendered as expected on the watch page.`},
     note:{lbl:"Neste projeto", html:`A própria <code>/nova-dica</code> segue o padrão: termina com um bloco fixo (<code>DICA</code>, <code>FASES</code>, <code>COMMIT</code>, <code>URL</code>, <code>PUSH</code>, <code>PARA REVISAR</code>, <code>PENDÊNCIAS</code>), sempre na mesma ordem, seguido do objeto da dica por inteiro.`} },
-  { n:87, ch:13, here:true,
+  { n:87, ch:13,
     title:"Mostre a URL da entrega: ela é a unidade de trabalho",
     orig:"Surface the deliverable URL, that is the unit of work",
     body:`<p>Em toda tarefa que produz algo acessível por URL, a mensagem final precisa conter a URL. Não "a aula foi criada", não "o vídeo foi enviado", mas o link de verdade. A URL é o que o usuário clica para conferir o resultado, compartilhar com um colega ou copiar para o próximo sistema.</p>
@@ -1201,7 +1201,16 @@ const TIPS = [
   <p>O mesmo vale para URLs de PR (quando o Claude abre um PR), de cards do Trello (quando cria um card), de pastas do Drive, âncoras de linha de planilha e qualquer outro artefato com link. <strong>Se o resultado tem URL, a URL é o resultado.</strong> Deixá-la de fora obriga o usuário a achar sozinho o caminho de volta até o artefato, que é justamente o atrito que a skill foi feita para tirar.</p>
   <p>Uma disciplina relacionada: quando há várias entregas (um vídeo, o card que o acompanha e a linha da planilha), cada URL vai numa linha própria. Nada de embuti-las na prosa. O usuário vai copiá-las.</p>`,
     code:{lang:"SKILL.md", text:`The Drive URL is the deliverable. Always include it in the final\nreport.`},
-    note:{lbl:"Par com a dica 86", html:`A URL é o campo que o bloco "Report back" da <a href="#dica-86">dica 86</a> não pode deixar de fora. Na <code>/nova-dica</code> ela tem linha própria, <code>URL:</code>, com o link do artifact e a versão publicada.`} }
+    note:{lbl:"Par com a dica 86", html:`A URL é o campo que o bloco "Report back" da <a href="#dica-86">dica 86</a> não pode deixar de fora. Na <code>/nova-dica</code> ela tem linha própria, <code>URL:</code>, com o link do artifact e a versão publicada.`} },
+  { n:88, ch:13, here:true,
+    title:"Liste os passos manuais explicitamente, para o usuário não ter que lembrar",
+    orig:"List manual follow-ups explicitly so the user does not have to remember",
+    body:`<p>Alguns fluxos têm passos que não dá para automatizar, ou que os autores decidiram não automatizar porque o custo de errar é alto demais. Fixar um comentário no YouTube é um bom exemplo: a API não permite. A skill gera um arquivo <code>comment.md</code> e diz explicitamente ao usuário para colar e fixar o comentário à mão.</p>
+  <p>O padrão, no SKILL.md e no relatório final, está no bloco abaixo.</p>
+  <p>A lista é numerada porque a ordem importa nessas tarefas. Fica no fim do relatório porque é ali que o usuário está lendo na hora da entrega.</p>
+  <p>A mentalidade: <strong>a skill é responsável pelo trabalho inteiro, inclusive pelas partes que o script não conseguiu fazer.</strong> Entregar essas partes de forma limpa faz parte de terminar.</p>`,
+    code:{lang:"exemplo do livro", text:`**Manual follow-ups required:**\n\n1. Open the watch page (URL above).\n2. Paste the contents of \`comment.md\` as a top-level comment.\n3. Pin that comment.\n4. Confirm the description shows correctly (UTM links in particular).`},
+    note:{lbl:"Par com a dica 86", html:`É o segundo bloco do "Report back" da <a href="#dica-86">dica 86</a>, o <em>Manual follow-ups</em>. Na <code>/nova-dica</code> ele aparece como a linha <code>PENDÊNCIAS:</code>, no fim do relatório.`} }
 ];
 
 /* ---------- render ---------- */
